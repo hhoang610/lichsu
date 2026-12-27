@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng ôn tập trắc nghiệm Lịch sử Cuối kì I (Bài 6 – 7 – 8): Cách mạng tháng Tám 1945, Kháng chiến chống Pháp (1945–1954), Kháng chiến chống Mĩ (1954–1975).">
+  <title>Ôn tập Lịch sử Cuối kì I (Bài 6 – 7 – 8)</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('su_ck1_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header id="app-header" class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M8 7h8"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Ôn tập Lịch sử Cuối kì I</h1>
+            <p class="brand-subtitle">Bài 6 – 7 – 8</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="user-area">
+            <span class="user-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span id="header-nickname" class="user-name">Học sinh</span>
+            <button id="btn-change-name" type="button" class="btn btn-ghost btn-sm">Đổi tên</button>
+          </div>
+
+          <div class="header-utils">
+            <button id="btn-shortcuts" type="button" class="btn btn-icon" title="Phím tắt (?)" aria-label="Phím tắt">?</button>
+            <button id="btn-theme-toggle" type="button" class="btn btn-icon" title="Chuyển chế độ Sáng/Tối" aria-label="Đổi giao diện Sáng Tối"></button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Chế độ học">
+        <div class="nav-inner" role="tablist">
+          <button type="button" class="nav-tab is-active" data-tab="lessons" role="tab" aria-selected="true" aria-controls="view-lessons">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Ôn từng bài</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-tab="random30" role="tab" aria-selected="false" aria-controls="view-random30">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>30 câu ngẫu nhiên</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-tab="exam" role="tab" aria-selected="false" aria-controls="view-exam">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2 2"></path>
+              <path d="M5 3 2 6"></path>
+              <path d="m22 6-3-3"></path>
+              <line x1="10" y1="2" x2="14" y2="2"></line>
+            </svg>
+            <span>Thi thử</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-tab="mistakes" role="tab" aria-selected="false" aria-controls="view-mistakes">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <span>Câu hay sai &amp; Thống kê</span>
+            <span id="nav-mistakes-badge" class="badge badge-danger hidden">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="app-main" class="app-main">
+      <section id="view-lessons" class="view-section" data-view="lessons" role="tabpanel"></section>
+      <section id="view-random30" class="view-section hidden" data-view="random30" role="tabpanel"></section>
+      <section id="view-exam" class="view-section hidden" data-view="exam" role="tabpanel"></section>
+      <section id="view-mistakes" class="view-section hidden" data-view="mistakes" role="tabpanel"></section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>Ngân hàng 96 câu hỏi trắc nghiệm Lịch sử · Bài 6, Bài 7, Bài 8</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>Tiến độ lưu cục bộ trên trình duyệt</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Nickname / Rename Modal -->
+  <div id="nickname-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nickname-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="nickname-modal-title" class="modal-title">Chào mừng bạn!</h2>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Nhập tên hoặc biệt danh của bạn để bắt đầu ôn tập Lịch sử Cuối kì I (không cần tài khoản hay mật khẩu).</p>
+
+        <div id="nickname-warning" class="alert-warning hidden" role="alert">
+          Đổi sang tên khác sẽ yêu cầu xác nhận xóa toàn bộ tiến độ học tập, lịch sử thi thử và thống kê câu sai hiện tại để bắt đầu mới cho người dùng mới.
+        </div>
+
+        <form id="nickname-form" novalidate>
+          <div class="form-field">
+            <label for="nickname-input" class="form-label">Tên / Biệt danh</label>
+            <input
+              id="nickname-input"
+              class="form-input"
+              type="text"
+              maxlength="40"
+              autocomplete="off"
+              placeholder="Ví dụ: Minh Anh, Quốc Bảo..."
+              aria-describedby="nickname-error"
+            >
+            <p id="nickname-error" class="form-error hidden" role="alert"></p>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-nickname-cancel" type="button" class="btn btn-ghost hidden">Hủy</button>
+            <button id="btn-nickname-submit" type="submit" class="btn btn-primary">Bắt đầu ôn tập</button>
+          </div>
+        </form>
+
+        <div id="nickname-reset-confirm" class="reset-confirm-box hidden">
+          <p id="nickname-reset-msg"></p>
+          <div class="modal-actions">
+            <button id="btn-reset-back" type="button" class="btn btn-ghost">Quay lại</button>
+            <button id="btn-reset-confirm" type="button" class="btn btn-danger">Xóa tiến độ &amp; Đổi tên</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Xác nhận</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="modal-message"></p>
+        <div class="modal-actions">
+          <button id="btn-confirm-cancel" type="button" class="btn btn-ghost">Hủy</button>
+          <button id="btn-confirm-ok" type="button" class="btn btn-primary">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+    <div class="modal-card modal-card-md">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title" class="modal-title">Phím tắt bàn phím</h2>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-list">
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">A</kbd><span class="shortcut-sep">–</span><kbd class="kbd">D</kbd>
+              <span class="shortcut-or">hoặc</span>
+              <kbd class="kbd">1</kbd><span class="shortcut-sep">–</span><kbd class="kbd">4</kbd>
+            </div>
+            <span class="shortcut-desc">Chọn nhanh đáp án A, B, C, D</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">→</kbd>
+            </div>
+            <span class="shortcut-desc">Chuyển sang câu tiếp theo</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">Enter</kbd>
+              <span class="shortcut-or">hoặc</span>
+              <kbd class="kbd">Space</kbd>
+            </div>
+            <span class="shortcut-desc">Chuyển câu kế (sau khi đã trả lời ở chế độ luyện; bất kỳ lúc nào khi thi thử)</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">←</kbd>
+            </div>
+            <span class="shortcut-desc">Quay lại câu trước đó</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">F</kbd>
+            </div>
+            <span class="shortcut-desc">Đánh dấu / bỏ đánh dấu xem lại câu hỏi (khi đang Thi thử)</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">?</kbd>
+            </div>
+            <span class="shortcut-desc">Mở hoặc đóng bảng hướng dẫn phím tắt</span>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              <kbd class="kbd">Esc</kbd>
+            </div>
+            <span class="shortcut-desc">Đóng hộp thoại hoặc bảng danh sách câu hỏi trên điện thoại</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-shortcuts-close" type="button" class="btn btn-primary">Đã hiểu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./data/questions.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
